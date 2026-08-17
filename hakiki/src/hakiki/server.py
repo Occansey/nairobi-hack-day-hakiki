@@ -124,9 +124,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(port: int = 8000) -> None:
-    print(f"Hakiki on http://localhost:{port}  ({rule_count()} conditions per claim)")
-    ThreadingHTTPServer(("", port), Handler).serve_forever()
+    print(f"Hakiki on http://0.0.0.0:{port}  ({rule_count()} conditions per claim)", flush=True)
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8000)
+    # Cloud Run injects PORT; a local run just takes an argument.
+    import os
+
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8000)))

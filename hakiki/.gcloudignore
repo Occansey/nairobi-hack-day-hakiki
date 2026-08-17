@@ -1,0 +1,6 @@
+.venv-film/
+film-video/node_modules
+film-video/out
+__pycache__/
+*.pyc
+.git/

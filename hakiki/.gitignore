@@ -3,3 +3,8 @@ app/desk.html
 film/hakiki-film.html
 __pycache__/
 *.pyc
+.venv-film/
+site/
+film-video/node_modules
+film-video/out
+film-video/public/vo/
