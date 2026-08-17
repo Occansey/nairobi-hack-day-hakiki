@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hakiki — the marked claim</title><style>
+*{box-sizing:border-box}
+:root{
+  --desk:#211d18; --desk2:#2b251e; --paper:#f8f4e9; --ink:#221f1a; --faint:#7d7566;
+  --rule:#d8d0bd; --red:#b3261e; --amber:#9a6207; --blue:#12547e; --green:#186a3b;
+  --type:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+body{margin:0;background:
+  radial-gradient(120% 90% at 50% -10%,var(--desk2),var(--desk) 70%);
+  color:var(--paper);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  padding:30px 20px 70px}
+.masthead{max-width:1080px;margin:0 auto 26px;display:flex;gap:20px;align-items:flex-end;
+  justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #423a2f;padding-bottom:16px}
+.masthead h1{margin:0;font-size:27px;letter-spacing:-.015em;font-weight:650}
+.masthead h1 em{font-style:normal;color:#c9a227}
+.masthead p{margin:6px 0 0;color:#a49a88;font-size:13.5px;max-width:66ch}
+.tally{display:flex;gap:9px;flex-wrap:wrap}
+.tally div{background:#2f281f;border:1px solid #43392c;border-radius:3px;padding:8px 12px;
+  min-width:112px}
+.tally b{display:block;font-family:var(--type);font-size:16px;color:var(--paper)}
+.tally span{font-size:10.5px;letter-spacing:.11em;color:#9b9080;text-transform:uppercase}
+.tally .r b{color:#f08a80}.tally .b b{color:#7fc4ee}
+
+.caveat{max-width:1080px;margin:0 auto 24px;border-left:3px solid #c9a227;
+  background:#2b2519;padding:10px 14px;font-size:12.5px;color:#c4b89f;border-radius:0 3px 3px 0}
+.caveat b{color:#e6d5ab}
+
+.sheet{position:relative;max-width:1080px;margin:0 auto 34px;background:var(--paper);
+  color:var(--ink);border-radius:2px;padding:26px 30px 0;
+  box-shadow:0 1px 0 #fffbf0 inset,0 18px 40px -12px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.4)}
+/* the punched holes and the exercise-book margin rule */
+.sheet:before{content:"";position:absolute;left:52px;top:0;bottom:0;width:1px;
+  background:#e7b4ad}
+
+.ph{border-bottom:2px solid var(--ink);padding:0 240px 10px 34px}
+@media (max-width:640px){.ph{padding-right:34px}}
+.ph h3{margin:0;font-size:13px;letter-spacing:.2em;font-weight:700}
+.fac{margin:5px 0 0;font-size:13px;color:#4a443a}
+.cid{margin:7px 0 0;font-family:var(--type);font-size:12px;color:#4a443a;
+  display:inline-block;border:1px solid var(--rule);padding:3px 8px;white-space:nowrap}
+
+.body{display:grid;grid-template-columns:1fr 340px;gap:0}
+@media (max-width:900px){.body{grid-template-columns:1fr}}
+.form{padding:16px 24px 18px 34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.f{padding:7px 0 6px;border-bottom:1px dotted var(--rule);min-width:0}
+.lab{display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:2px}
+.val{font-family:var(--type);font-size:13.5px;word-break:break-word;display:block}
+.val.red{color:var(--red);text-decoration:underline wavy var(--red);text-underline-offset:3px}
+.val.amber{color:var(--amber);text-decoration:underline wavy var(--amber);
+  text-underline-offset:3px}
+.val.blue{color:var(--blue);text-decoration:underline wavy var(--blue);
+  text-underline-offset:3px}
+.wide,.money{margin-top:10px}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin-top:12px;
+  border-top:2px solid var(--ink);padding-top:6px}
+.money .val{font-size:15px}
+
+/* the pinned numbers, drawn like a biro circle */
+.pin{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  border-radius:50%;font-size:10px;font-weight:700;font-family:ui-sans-serif,sans-serif;
+  margin-left:6px;vertical-align:2px;color:#fff}
+.pin.red{background:var(--red)}.pin.amber{background:var(--amber)}
+.pin.blue{background:var(--blue)}
+
+/* the marking margin */
+.margin{border-left:1px solid var(--rule);background:#f3eee0;padding:16px 20px 18px;
+  border-radius:0 2px 0 0}
+.mh{margin:0 0 10px;font-size:9.5px;letter-spacing:.16em;color:var(--faint)}
+.notes{list-style:none;margin:0;padding:0}
+.note{display:flex;gap:9px;padding:0 0 13px;margin:0 0 13px;
+  border-bottom:1px dotted var(--rule)}
+.notes li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.note>b{flex:0 0 17px;height:17px;border-radius:50%;color:#fff;font-size:10px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px}
+.note.red>b{background:var(--red)}.note.amber>b{background:var(--amber)}
+.note.blue>b{background:var(--blue)}.note.green>b{background:var(--green)}
+.note>div{min-width:0}
+.nt{margin:0;font-size:13px;font-weight:650;line-height:1.35}
+.note.red .nt{color:var(--red)}.note.amber .nt{color:var(--amber)}
+.note.blue .nt{color:var(--blue)}.note.green .nt{color:var(--green)}
+.nd{margin:4px 0 0;font-size:12px;color:#4c463c;line-height:1.45}
+.nf{margin:6px 0 0;font-size:12px;color:#2e2a23;line-height:1.45}
+.nf span{font-size:9px;letter-spacing:.13em;color:var(--faint);border:1px solid var(--rule);
+  padding:1px 4px;margin-right:5px;vertical-align:1px}
+.nm{margin:6px 0 0;font-family:var(--type);font-size:11.5px;color:#3a352c;
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rid{color:var(--faint);font-size:10px}
+
+/* the stamp: the only thing readable from a metre away */
+.stamp{position:absolute;top:16px;right:26px;transform:rotate(-7deg);text-align:center;
+  border:3px double currentColor;border-radius:4px;padding:7px 15px 6px;opacity:.86;
+  pointer-events:none;background:rgba(248,244,233,.35)}
+.stamp i{display:block;font-style:normal;font-weight:800;font-size:15px;letter-spacing:.13em}
+.stamp u{display:block;text-decoration:none;font-family:var(--type);font-size:10px;
+  letter-spacing:.06em;margin-top:2px;opacity:.85}
+.stamp.red{color:var(--red)}.stamp.amber{color:var(--amber)}.stamp.green{color:var(--green)}
+
+.pf{display:flex;gap:26px;flex-wrap:wrap;border-top:2px solid var(--ink);
+  margin:0 0 0 34px;padding:11px 0 16px;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint)}
+.pf b{font-family:var(--type);font-size:14px;letter-spacing:0;text-transform:none;
+  color:var(--ink);margin-left:7px}
+.pf .red b{color:var(--red)}.pf .blue b{color:var(--blue)}
+
+.letter{padding:34px 40px 30px 60px}
+.typed{margin:0;font-family:var(--type);font-size:12.5px;line-height:1.62;
+  white-space:pre-wrap;color:#26221c}
+.lf{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:10px;
+  letter-spacing:.16em;color:var(--faint)}
+h2.band{max-width:1080px;margin:40px auto 18px;font-size:12px;letter-spacing:.2em;
+  color:#9b9080;font-weight:600;border-bottom:1px solid #423a2f;padding-bottom:8px}
+</style></head><body>
+<div class="masthead">
+  <div><h1>Hakiki <em>·</em> the claim is marked before the payer sees it</h1>
+  <p>SHA owed county facilities KSh 26.87bn as of 31 March 2026, and rejects or returns roughly one claim in five by value &mdash; often with no reason attached. Hakiki marks the claim while the patient is still in the room, and keeps the record that makes a silent rejection appealable.</p></div>
+  <div class="tally"><div class=""><b>8</b><span>claims marked</span></div><div class="r"><b>5</b><span>would not be paid</span></div><div class="r"><b>KES 71,650.00</b><span>at risk</span></div><div class="b"><b>KES 8,520.00</b><span>never asked for</span></div></div>
+</div>
+<div class="caveat"><b>Prototype, and honest about it.</b> SHA publishes no machine-readable benefit catalogue or rejection codebook, so every tariff, document list and window in <code>catalogue.py</code> is tagged REPORTED, MECHANISM or ILLUSTRATIVE. The engine and the appeal record are the contribution; the numbers are placeholders of the right order of magnitude. These are not real patients.</div>
+
+<article class="sheet" id="c1">
+  <div class="stamp green"><i>CLEAN</i><u>ready to submit</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Dandora Health Centre · Level 3
+         Health centre</p>
+      <p class="cid">KSH-26-08-0411</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Amina Hassan</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-4471902  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">OP-GEN — Outpatient general consultation</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">J06.9</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-14</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-14</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">— none —</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-A9921</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (3d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">invoice</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val blue">LAB-BASIC<b class="pin blue">1</b></span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">—</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 1,500.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 1,500.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 1</p>
+      <ol class="notes"><li class="note blue"><b>1</b><div><p class="nt">Basic laboratory panel was performed and not claimed</p><p class="nd">LAB-BASIC is separately payable alongside OP-GEN and does not appear on the claim. KES 600.00 the facility is entitled to and did not ask for.</p><p class="nf"><span>FIX</span> Add LAB-BASIC to the claim lines. This is not upcoding -- the intervention is in the notes.</p><p class="nm">UNCLAIMED KES 600.00<span class="rid">SHA-UND-01 · ILLUSTRATIVE</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="">At risk
+      <b>KES 0.00</b></span>
+    <span class="blue">Left behind
+      <b>KES 600.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c2">
+  <div class="stamp red"><i>WOULD BE REJECTED</i><u>KES 30,000.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Dandora Health Centre · Level 3
+         Health centre</p>
+      <p class="cid">KSH-26-08-0412</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Beatrice Otieno</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-2288140  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val red">MAT-CS — Caesarean section<b class="pin red">1</b><b class="pin red">2</b></span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">O82.1</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-11</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-14</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val red">— none —<b class="pin red">3</b></span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-B1104</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (3d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">discharge summary, invoice, theatre notes</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">IMG-USS, LAB-BASIC</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">IMG-USS, LAB-BASIC</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 30,000.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 30,000.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 3</p>
+      <ol class="notes"><li class="note red"><b>1</b><div><p class="nt">Facility is not contracted for MAT-CS</p><p class="nd">Dandora Health Centre has no active contract line for Caesarean section.</p><p class="nf"><span>FIX</span> Apply for the contract line, or refer. Submitting uncontracted work is unpaid work.</p><p class="nm">REFUSED KES 30,000.00<span class="rid">SHA-CON-01 · MECHANISM</span></p></div></li><li class="note red"><b>2</b><div><p class="nt">MAT-CS is not payable at a Level 3 facility</p><p class="nd">Caesarean section requires Level 4 (Sub-county / county hospital); this is Level 3 (Health centre).</p><p class="nf"><span>FIX</span> Claim the package this level is entitled to, or bill the receiving facility&#x27;s claim if the patient was referred.</p><p class="nm">REFUSED KES 30,000.00<span class="rid">SHA-LVL-01 · MECHANISM</span></p></div></li><li class="note red"><b>3</b><div><p class="nt">Pre-authorisation reference is missing</p><p class="nd">Caesarean section requires pre-authorisation. No reference is recorded, so the claim is refused regardless of clinical merit.</p><p class="nf"><span>FIX</span> Obtain the reference now, while the patient is still admitted. After discharge it is an appeal, not a correction.</p><p class="nm">REFUSED KES 30,000.00<span class="rid">SHA-PRE-01 · MECHANISM</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 30,000.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c3">
+  <div class="stamp amber"><i>WOULD BE RETURNED</i><u>KES 10,000.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0413</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Faith Chebet</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-9910233  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">MAT-NORM — Normal delivery</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">O80.0</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-12</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-13</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">— none —</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">NCK-77120</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (4d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val amber">discharge summary, invoice<b class="pin amber">1</b></span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">LAB-BASIC</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">LAB-BASIC</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 10,000.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 10,000.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 1</p>
+      <ol class="notes"><li class="note amber"><b>1</b><div><p class="nt">1 required document(s) not attached</p><p class="nd">Missing: partograph. This is the largest reported rejection bucket -- returned for correction, roughly 45 days of delay on KES 10,000.00 before it is even re-queued.</p><p class="nf"><span>FIX</span> Attach before submission. A returned claim is not a refused claim, but a facility with 90% SHA income cannot fund a 45-day round trip.</p><p class="nm">RETURNED KES 10,000.00<span class="rid">SHA-DOC-01 · REPORTED</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 10,000.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c4">
+  <div class="stamp red"><i>WOULD BE REJECTED</i><u>KES 8,960.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0414</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Joseph Mutiso</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val red">SHA-5512078  · NOT ACTIVE<b class="pin red">1</b></span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">IP-MED — Inpatient medical, per bed-day</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">A09</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-08</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-12</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">4</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">— none —</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-C3390</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (5d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">discharge summary, invoice</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">LAB-BASIC</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">LAB-BASIC</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 8,960.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 8,960.00/day × 4</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 1</p>
+      <ol class="notes"><li class="note red"><b>1</b><div><p class="nt">Contribution not active on the date of service</p><p class="nd">Joseph Mutiso (SHA-5512078) was not in active contribution status on 2026-08-08. The whole claim is refused, not reduced.</p><p class="nf"><span>FIX</span> Verify status on the member portal before discharge. If the household is indigent, file under means-tested cover instead of contributory.</p><p class="nm">REFUSED KES 8,960.00<span class="rid">SHA-MEM-01 · MECHANISM</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 8,960.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c5">
+  <div class="stamp amber"><i>WOULD BE TRIMMED</i><u>KES 2,040.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0415</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Rose Nyambura</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-7743019  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">IP-MED — Inpatient medical, per bed-day</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">J18.9</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-05</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-12</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val blue">4<b class="pin blue">3</b></span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">— none —</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-D5512</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (5d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">discharge summary, invoice</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val blue">IMG-XRAY, LAB-BASIC<b class="pin blue">2</b></span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">LAB-BASIC</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val amber">KES 11,000.00<b class="pin amber">1</b></span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 8,960.00/day × 4</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 3</p>
+      <ol class="notes"><li class="note amber"><b>1</b><div><p class="nt">Claim exceeds the IP-MED tariff by KES 2,040.00</p><p class="nd">Claimed KES 11,000.00 against a cap of KES 2,240.00/day x 4 days. The payer trims to the cap and pays the rest never.</p><p class="nf"><span>FIX</span> Either the amount is wrong or the bed-day count is understated. Check the discharge date before you accept the trim.</p><p class="nm">TRIMMED KES 2,040.00<span class="rid">SHA-TAR-01 · ILLUSTRATIVE</span></p></div></li><li class="note blue"><b>2</b><div><p class="nt">Plain radiograph was performed and not claimed</p><p class="nd">IMG-XRAY is separately payable alongside IP-MED and does not appear on the claim. KES 1,200.00 the facility is entitled to and did not ask for.</p><p class="nf"><span>FIX</span> Add IMG-XRAY to the claim lines. This is not upcoding -- the intervention is in the notes.</p><p class="nm">UNCLAIMED KES 1,200.00<span class="rid">SHA-UND-01 · ILLUSTRATIVE</span></p></div></li><li class="note blue"><b>3</b><div><p class="nt">3 bed-day(s) not claimed</p><p class="nd">Admission 2026-08-05 to discharge 2026-08-12 is 7 days; the claim states 4. At KES 2,240.00/day that is KES 6,720.00 left behind.</p><p class="nf"><span>FIX</span> Correct the bed-day count to match the discharge summary.</p><p class="nm">UNCLAIMED KES 6,720.00<span class="rid">SHA-UND-02 · ILLUSTRATIVE</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 2,040.00</b></span>
+    <span class="blue">Left behind
+      <b>KES 7,920.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c6">
+  <div class="stamp red"><i>WOULD BE REJECTED</i><u>KES 10,650.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0416</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Peter Kimani</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-3320991  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val red">DIAL-HD — Haemodialysis session<b class="pin red">1</b></span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">N18.5</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-15</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-15</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val red">— none —<b class="pin red">2</b></span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-E7781</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (2d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">invoice, session log</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">—</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">—</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 10,650.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 10,650.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 2</p>
+      <ol class="notes"><li class="note red"><b>1</b><div><p class="nt">Facility is not contracted for DIAL-HD</p><p class="nd">Kariobangi Sub-County Hospital has no active contract line for Haemodialysis session.</p><p class="nf"><span>FIX</span> Apply for the contract line, or refer. Submitting uncontracted work is unpaid work.</p><p class="nm">REFUSED KES 10,650.00<span class="rid">SHA-CON-01 · MECHANISM</span></p></div></li><li class="note red"><b>2</b><div><p class="nt">Pre-authorisation reference is missing</p><p class="nd">Haemodialysis session requires pre-authorisation. No reference is recorded, so the claim is refused regardless of clinical merit.</p><p class="nf"><span>FIX</span> Obtain the reference now, while the patient is still admitted. After discharge it is an appeal, not a correction.</p><p class="nm">REFUSED KES 10,650.00<span class="rid">SHA-PRE-01 · MECHANISM</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 10,650.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c7">
+  <div class="stamp red"><i>WOULD BE REJECTED</i><u>KES 10,000.00 at risk</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0417</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Mary Wanjala</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-6604412  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">MAT-NORM — Normal delivery</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">O80.9</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-03-02</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-03-04</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">— none —</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val amber">— blank —<b class="pin amber">2</b></span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val red">2026-08-17  (166d after discharge)<b class="pin red">1</b></span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">discharge summary, invoice, partograph</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">—</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">—</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 10,000.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 10,000.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 2</p>
+      <ol class="notes"><li class="note red"><b>1</b><div><p class="nt">Submitted 166 days after discharge</p><p class="nd">The window is 90 days. This claim is 76 days late and is time-barred on arrival.</p><p class="nf"><span>FIX</span> Nothing repairs this at submission. It is an appeal with a documented reason for delay, or it is written off -- decide now, not in six months.</p><p class="nm">REFUSED KES 10,000.00<span class="rid">SHA-WIN-01 · ILLUSTRATIVE</span></p></div></li><li class="note amber"><b>2</b><div><p class="nt">No practitioner registration number</p><p class="nd">The attending practitioner&#x27;s registration number is blank.</p><p class="nf"><span>FIX</span> Enter the KMPDC/NCK number. An unsigned claim is a compliance rejection, and compliance is the bucket that swallowed KES 3.4bn.</p><p class="nm">RETURNED KES 10,000.00<span class="rid">SHA-REG-01 · REPORTED</span></p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="red">At risk
+      <b>KES 10,000.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article>
+<article class="sheet" id="c8">
+  <div class="stamp green"><i>CLEAN</i><u>ready to submit</u></div>
+  <header class="ph">
+    <div>
+      <h3>CLAIM FOR REIMBURSEMENT</h3>
+      <p class="fac">Kariobangi Sub-County Hospital · Level 4
+         Sub-county / county hospital</p>
+      <p class="cid">KSH-26-08-0418</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="form">
+      <div class="grid">
+        <div class="f"><span class="lab">Member name</span><span class="val">Grace Achieng</span></div>
+        <div class="f"><span class="lab">Member no.</span><span class="val">SHA-1194320  · ACTIVE</span></div>
+        <div class="f"><span class="lab">Benefit package</span><span class="val">SURG-MIN — Minor surgical procedure</span></div>
+        <div class="f"><span class="lab">Diagnosis (ICD-10)</span><span class="val">K35.8</span></div>
+        <div class="f"><span class="lab">Encounter date</span><span class="val">2026-08-09</span></div>
+        <div class="f"><span class="lab">Discharge date</span><span class="val">2026-08-10</span></div>
+        <div class="f"><span class="lab">Bed-days claimed</span><span class="val">n/a</span></div>
+        <div class="f"><span class="lab">Pre-authorisation</span><span class="val">PA-2026-118843</span></div>
+        <div class="f"><span class="lab">Practitioner reg.</span><span class="val">KMPDC-F2201</span></div>
+        <div class="f"><span class="lab">Date submitted</span><span class="val">2026-08-17  (7d after discharge)</span></div>
+      </div>
+      <div class="wide">
+        <div class="f"><span class="lab">Documents attached</span><span class="val">invoice, theatre notes</span></div>
+        <div class="f"><span class="lab">Interventions performed</span><span class="val">LAB-BASIC</span></div>
+        <div class="f"><span class="lab">Interventions billed</span><span class="val">LAB-BASIC</span></div>
+      </div>
+      <div class="money">
+        <div class="f"><span class="lab">Amount claimed</span><span class="val">KES 15,000.00</span></div>
+        <div class="f"><span class="lab">Tariff cap</span><span class="val">KES 15,000.00</span></div>
+      </div>
+    </section>
+
+    <aside class="margin">
+      <p class="mh">MARKED 0</p>
+      <ol class="notes"><li class="note green"><b>✓</b><div><p class="nt">Nothing to mark.</p><p class="nd">Every condition checked was satisfied. This is the record that makes an unexplained rejection appealable.</p></div></li></ol>
+    </aside>
+  </div>
+
+  <footer class="pf">
+    <span class="">At risk
+      <b>KES 0.00</b></span>
+    <span class="">Left behind
+      <b>KES 0.00</b></span>
+    <span>Checked against <b>12</b> conditions</span>
+  </footer>
+</article><h2 class="band">THE BLACK HOLE &mdash; refused, no reason given</h2><article class="sheet letter"><pre class="typed">APPEAL — UNEXPLAINED NON-PAYMENT
+
+Facility        Kariobangi Sub-County Hospital
+Claim           KSH-26-08-0418
+Member          Grace Achieng (SHA-1194320)
+Package         SURG-MIN    Encounter 2026-08-09
+Amount claimed  KES 15,000.00
+Submitted       2026-08-17T09:20:00
+Outcome         rejected
+Reason returned NONE — no reason code was provided
+
+PRE-SUBMISSION VERIFICATION
+At submission this claim was checked against 12 conditions and satisfied 12 of them:
+  SHA-MEM-01, SHA-LVL-01, SHA-CON-01, SHA-PRE-01, SHA-DOC-01, SHA-DX-01, SHA-DUP-01, SHA-WIN-01, SHA-REG-01, SHA-TAR-01, SHA-UND-01, SHA-UND-02
+
+No condition was raised. The claim was complete on submission.
+
+GROUNDS
+This claim satisfied every condition verified above on the date of submission,
+and no reason code accompanied the non-payment. Absent a stated ground, the
+facility cannot correct, cannot resubmit, and cannot concede.
+
+REQUESTED
+  1. The reason code and the rule relied upon for this specific claim.
+  2. If the ground is a missing document, its name — the attachments at
+     submission were: invoice, theatre_notes.
+  3. Failing a stated ground within the appeal window, settlement of KES 15,000.00.
+
+Attached: the submission snapshot and the verification record, both timestamped
+2026-08-17T09:20:00.</pre><p class="lf">APPEAL PACKET / GENERATED FROM THE SUBMISSION RECORD</p></article>
+</body></html>
