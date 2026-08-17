@@ -3,7 +3,7 @@
 **SHA refuses roughly one claim in five and often does not say why. Hakiki marks the claim
 before it is submitted, and keeps the record that turns a silent refusal into an appeal.**
 
-*Hakiki* — Swahili *kuhakiki*, to scrutinise, to verify. Built for Nairobi Hack Day,
+*Hakiki* is Swahili *kuhakiki*: to scrutinise, to verify. Built for Nairobi Hack Day,
 17 August 2026. **Health.**
 
 ---
@@ -11,7 +11,7 @@ before it is submitted, and keeps the record that turns a silent refusal into an
 ## The problem, with the numbers
 
 Kenya's Social Health Authority owed county health facilities **KSh 26.87bn as of
-31 March 2026** — more than three times the KSh 8.29bn outstanding at the end of December
+31 March 2026**, more than three times the KSh 8.29bn outstanding at the end of December
 2025. Roughly **one claim in five by value** is rejected, returned for correction, or stuck
 awaiting documentation. **KSh 3.4bn** was rejected outright on "compliance issues".
 Faith-based hospitals report being owed about **KSh 4bn**, and some draw **90% of their
@@ -23,13 +23,13 @@ Two failures compound, and they need different fixes:
    facility level, a blank practitioner number. The facility learns this weeks later, when
    the patient is long gone and the record cannot be repaired.
 2. **Rejections arrive bare.** Administrators describe a system that rejects with no
-   explanation and no dispute route — *an information black hole*. **You cannot appeal a
+   explanation and no dispute route, *an information black hole*. **You cannot appeal a
    decision that was never explained.**
 
 ## What Hakiki does
 
 **Before submission**, it runs the payer's rules against the claim while the patient is still
-in the building — the only moment a missing pre-authorisation or an unsigned form can still
+in the building, the only moment a missing pre-authorisation or an unsigned form can still
 be fixed rather than appealed.
 
 **At submission**, it writes down exactly which conditions the claim satisfied, timestamped.
@@ -42,7 +42,7 @@ that letter from the submission record.
 ```
 REQUESTED
   1. The reason code and the rule relied upon for this specific claim.
-  2. If the ground is a missing document, its name — the attachments at
+  2. If the ground is a missing document, its name; the attachments at
      submission were: invoice, theatre_notes.
   3. Failing a stated ground within the appeal window, settlement of KES 15,000.00.
 ```
@@ -50,7 +50,7 @@ REQUESTED
 ## The half nobody builds
 
 Every compliance tool tells a hospital what it did wrong. Hakiki also tells it **what it is
-owed and did not ask for** — an intervention performed and recorded in the notes but never
+owed and did not ask for**: an intervention performed and recorded in the notes but never
 billed, or bed-days understated against the discharge date. That is not upcoding; the work is
 in the file. In the demo batch it comes to **KSh 8,520** across eight claims, against
 KSh 71,650 at risk.
@@ -71,10 +71,10 @@ from a metre away.
 | **amber** | the payer will send this back | the money comes ~45 days late, if at all |
 | **blue** | you are owed more than you asked for | nobody writes this one in red |
 
-The distinction matters because a dashboard severity ramp cannot express it: a *trim* is still
-partly payable and must not block a submission, a *return* is not a refusal but a facility on
-90% SHA income cannot fund the round trip, and an *under-claim* is not a problem with the claim
-at all.
+A dashboard severity ramp cannot express these differences. A *trim* is still partly payable,
+so it must not block a submission. A *return* is not a refusal, but a facility drawing 90% of
+its income from SHA cannot fund the round trip. An *under-claim* is not a problem with the
+claim at all.
 
 Every mark answers four questions, because a finding that answers fewer is exactly what
 hospitals already get from SHA and cannot act on: **where** (which field), **why** (the named
@@ -90,7 +90,7 @@ python3 -m unittest discover tests              # 35 tests
 PYTHONPATH=src python3 -m hakiki.server         # http://localhost:8000
 ```
 
-The integration surface is one endpoint — a hospital information system posts the claim it is
+The integration surface is one endpoint. A hospital information system posts the claim it is
 about to submit and gets the marks back:
 
 ```bash
@@ -117,7 +117,7 @@ WOULD BE REJECTED | at_risk 3000000 | left_behind 200000 | checked 12
 Every warning Hakiki raises that the payer then pays in full is a **false alarm**, counted and
 reported in `/api/scorecard` alongside precision and recall. A compliance tool that hides its
 own false-alarm rate is asking a hospital to take its word for the thing it is selling. In the
-demo's settled claims that is **50% precision, 50% recall, 1 false alarm** — on four
+demo's settled claims that is **50% precision, 50% recall, 1 false alarm**, on four
 deliberately mixed outcomes, so treat it as a wiring demonstration, not a performance claim.
 
 The reconciliation distinguishes six outcomes, and the distinctions are the point:
@@ -131,21 +131,21 @@ The reconciliation distinguishes six outcomes, and the distinctions are the poin
 | `unexplained` | passed every check, refused with no reason. **Appealable.** |
 | `shortfall` | paid, but less than claimed, with no explanation. |
 
-## Where the numbers come from — read this before believing any of them
+## Where the numbers come from (read this before believing any of them)
 
 SHA publishes no machine-readable benefit catalogue and no rejection-reason codebook. Rather
 than invent authority, every entry in [`catalogue.py`](src/hakiki/catalogue.py) declares its
 grounding, and each finding carries it through to the page:
 
-- **REPORTED** — the *category* is documented in public reporting on SHA rejections
+- **REPORTED**: the *category* is documented in public reporting on SHA rejections
   (rejected / returned for correction / awaiting documentation; "compliance issues").
-- **MECHANISM** — how SHA is publicly described to work: benefit packages tied to KEPH
+- **MECHANISM**: how SHA is publicly described to work: benefit packages tied to KEPH
   facility levels, pre-authorisation for specified packages, payment contingent on active
   contribution status.
-- **ILLUSTRATIVE** — the specific tariff, document list, or window is a placeholder of the
+- **ILLUSTRATIVE**: the specific tariff, document list, or window is a placeholder of the
   right order of magnitude. **Not SHA's published figure.**
 
-Swapping in SHA's real catalogue is editing one file. No engine change, no migration — which
+Swapping in SHA's real catalogue is editing one file. No engine change, no migration, which
 is the achievability argument: a rules engine with its rules hard-coded into its logic is a
 rewrite every time a payer issues a circular.
 
@@ -168,10 +168,10 @@ rewrite every time a payer issues a circular.
 | Path | What it is |
 |---|---|
 | [`src/hakiki/catalogue.py`](src/hakiki/catalogue.py) | the swappable rule pack, every entry's grounding declared |
-| [`src/hakiki/rules.py`](src/hakiki/rules.py) | 12 conditions — 10 downside, 2 upside |
+| [`src/hakiki/rules.py`](src/hakiki/rules.py) | 12 conditions: 10 downside, 2 upside |
 | [`src/hakiki/model.py`](src/hakiki/model.py) | Claim, Finding, Verdict; exposure counted once per claim |
 | [`src/hakiki/store.py`](src/hakiki/store.py) | the submission record, reconciliation, appeal packets, the scorecard |
-| [`src/hakiki/paper.py`](src/hakiki/paper.py) | the marked form — three pens and a stamp |
+| [`src/hakiki/paper.py`](src/hakiki/paper.py) | the marked form: three pens and a stamp |
 | [`src/hakiki/server.py`](src/hakiki/server.py) | `/api/mark`, `/api/appeals`, `/api/scorecard` |
 | [`scripts/demo_desk.py`](scripts/demo_desk.py) | one morning at two Nairobi facilities |
 | [`tests/test_hakiki.py`](tests/test_hakiki.py) | 35 tests, including one that fails if a rule is unreachable |
@@ -182,9 +182,24 @@ timestamp, not a platform.
 
 ### Sources
 
-- [SHA rejects one in five claims — The Star](https://www.the-star.co.ke/news/2026-07-04-sha-rejects-one-in-five-claims-from-hospitals)
-- [Counties grapple with Sh27bn SHA debt — Daily Nation](https://nation.africa/kenya/news/counties-grapple-with-sh27bn-sha-debt--5513370)
-- [Hospitals face closure over unpaid SHA claims — Daily Nation](https://nation.africa/kenya/health/hospitals-face-closure-auction-over-unpaid-sha-claims-lobby-warns-5343966)
-- [SHA clears Ksh.27bn, rejects Ksh.3.4bn over compliance — Citizen Digital](https://citizen.digital/article/sha-clears-ksh27-billion-in-health-claims-rejects-ksh34b-over-compliance-issues-n385751)
-- [Faith-based hospitals warn on unpaid SHA bills — Christian Daily](https://www.christiandaily.com/news/faith-based-hospitals-in-kenya-warn-unpaid-social-health-authority-bills-threaten-care-for-most-vulnerable-patients)
-- [Understanding SHA claim rejections: appeals and patient rights — AMG Advocates](https://www.amgadvocates.com/post/understanding-sha-claim-rejections-in-kenya)
+- [SHA rejects one in five claims (The Star)](https://www.the-star.co.ke/news/2026-07-04-sha-rejects-one-in-five-claims-from-hospitals)
+- [Counties grapple with Sh27bn SHA debt (Daily Nation)](https://nation.africa/kenya/news/counties-grapple-with-sh27bn-sha-debt--5513370)
+- [Hospitals face closure over unpaid SHA claims (Daily Nation)](https://nation.africa/kenya/health/hospitals-face-closure-auction-over-unpaid-sha-claims-lobby-warns-5343966)
+- [SHA clears Ksh.27bn, rejects Ksh.3.4bn over compliance (Citizen Digital)](https://citizen.digital/article/sha-clears-ksh27-billion-in-health-claims-rejects-ksh34b-over-compliance-issues-n385751)
+- [Faith-based hospitals warn on unpaid SHA bills (Christian Daily)](https://www.christiandaily.com/news/faith-based-hospitals-in-kenya-warn-unpaid-social-health-authority-bills-threaten-care-for-most-vulnerable-patients)
+- [Understanding SHA claim rejections: appeals and patient rights (AMG Advocates)](https://www.amgadvocates.com/post/understanding-sha-claim-rejections-in-kenya)
+
+## The film
+
+A self-contained explainer, generated from the engine rather than written by hand. The marks it
+shows are the marks Hakiki actually produces for that claim, and the appeal letter is the letter
+`store.appeal_packet()` actually emits, so if a rule changes the film changes with it.
+
+```bash
+python3 film/build_film.py        # -> film/hakiki-film.html, 14 scenes, 2:50
+```
+
+Open it in any browser: space plays, arrows seek. Captions are
+[`film/narration.json`](film/narration.json) verbatim, written in the two-voice `a`/`b` format
+the Remotion pipeline in `../../04-agents-for-humans/film-video` consumes, so the same script
+drives both this page and an eventual narrated MP4.

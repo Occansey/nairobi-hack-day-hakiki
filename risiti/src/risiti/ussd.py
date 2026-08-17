@@ -1,4 +1,4 @@
-"""The USSD channel — the only interface that reaches the person holding the milk.
+"""The USSD channel: the only interface that reaches the person holding the milk.
 
 Implements the Africa's Talking USSD callback contract verbatim: the gateway POSTs
 sessionId / phoneNumber / text, where `text` is every input this session joined by
@@ -134,7 +134,8 @@ def _clerk(con: sqlite3.Connection, clerk: sqlite3.Row, parts: list[str], today:
         return END(
             f"Recorded {fmt_qty(rec.qty_tenths)} {coop['unit']} for {fid}.\n"
             f"Receipt {rec.code} sent to {rec.farmer['phone'][-9:]}.\n"
-            f"Month: {fmt_qty(rec.month_qty_tenths)} {coop['unit']} = KES {fmt_kes(rec.month_cents)}"
+            f"Month: {fmt_qty(rec.month_qty_tenths)} {coop['unit']}"
+            f" = KES {fmt_kes(rec.month_cents)}"
         )
 
     if choice == "2":

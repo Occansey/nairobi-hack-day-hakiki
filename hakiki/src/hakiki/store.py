@@ -7,7 +7,7 @@ a decision that was never explained.
 So Hakiki writes down, at the moment of submission, exactly which rules the claim
 satisfied and which it did not. Months later, when a rejection arrives bare, the
 facility is not arguing from memory. It is holding a timestamped record that says:
-these seventeen conditions were verified on this date; no reason code was returned;
+these twelve conditions were verified on this date; no reason code was returned;
 here is the specific question we are entitled to an answer to.
 
 The record also grades Hakiki. Every warning it raised that the payer went on to pay
@@ -202,7 +202,7 @@ def appeal_packet(con: sqlite3.Connection, claim_id: str) -> str:
     reason = row["reason_code"]
 
     lines = [
-        "APPEAL — UNEXPLAINED NON-PAYMENT",
+        "APPEAL: UNEXPLAINED NON-PAYMENT",
         "",
         f"Facility        {row['facility']}",
         f"Claim           {row['claim_id']}",
@@ -212,7 +212,7 @@ def appeal_packet(con: sqlite3.Connection, claim_id: str) -> str:
         f"Submitted       {row['submitted_at']}",
         f"Outcome         {row['status'] or 'nothing received'}"
         + (f", paid {kes(row['paid_cents'] or 0)}" if row["status"] == PAID else ""),
-        f"Reason returned {reason or 'NONE — no reason code was provided'}",
+        f"Reason returned {reason or 'NONE. No reason code was provided'}",
         "",
         "PRE-SUBMISSION VERIFICATION",
         f"At submission this claim was checked against {row['rules_run']} conditions "
@@ -236,7 +236,7 @@ def appeal_packet(con: sqlite3.Connection, claim_id: str) -> str:
         "",
         "REQUESTED",
         "  1. The reason code and the rule relied upon for this specific claim.",
-        "  2. If the ground is a missing document, its name — the attachments at",
+        "  2. If the ground is a missing document, its name; the attachments at",
         "     submission were: " + (", ".join(claim.get("docs") or []) or "none recorded") + ".",
         "  3. Failing a stated ground within the appeal window, settlement of "
         f"{kes(row['amount_cents'])}.",

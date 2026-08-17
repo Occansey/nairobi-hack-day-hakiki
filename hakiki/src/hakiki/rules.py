@@ -133,7 +133,7 @@ def documents_missing(c: Claim, _l: Ledger) -> Iterator[Finding]:
             "SHA-DOC-01", RETURN, "documents",
             f"{len(missing)} required document(s) not attached",
             "Missing: " + ", ".join(m.replace("_", " ") for m in missing) + ". This is "
-            f"the largest reported rejection bucket -- returned for correction, roughly "
+            f"the largest reported rejection bucket: returned for correction, roughly "
             f"{RETURN_DELAY_DAYS} days of delay on {kes(delayed)} before it is even "
             "re-queued.",
             "Attach before submission. A returned claim is not a refused claim, but a "
@@ -155,7 +155,7 @@ def diagnosis_package_mismatch(c: Claim, _l: Ledger) -> Iterator[Finding]:
             f"{pkg.name} expects a diagnosis in "
             f"{'/'.join(sorted(pkg.icd_prefixes))}; the claim carries {c.icd10}.",
             "Correct the coding if it is a coding error. If the diagnosis is right, the "
-            "package is wrong -- change the package, not the diagnosis.",
+            "package is wrong, so change the package, not the diagnosis.",
             c.amount_claimed_cents,
             "MECHANISM", "Diagnosis-to-package consistency",
         )
@@ -169,7 +169,7 @@ def duplicate_claim(c: Claim, ledger: Ledger) -> Iterator[Finding]:
             "Duplicate of a claim already submitted",
             f"{c.member_id} already has a {c.package} claim for {c.visit_date}.",
             "If this is a genuine second episode, note the time and the distinct "
-            "diagnosis. If it is a resubmission, use the appeal route instead -- a "
+            "diagnosis. If it is a resubmission, use the appeal route instead, because a "
             "resubmission reads as fraud.",
             c.amount_claimed_cents,
             "MECHANISM", "One claim per member per package per encounter",
@@ -186,7 +186,7 @@ def outside_submission_window(c: Claim, _l: Ledger) -> Iterator[Finding]:
             f"{c.days_to_submit - SUBMISSION_WINDOW_DAYS} days late and is "
             "time-barred on arrival.",
             "Nothing repairs this at submission. It is an appeal with a documented "
-            "reason for delay, or it is written off -- decide now, not in six months.",
+            "reason for delay, or it is written off. Decide now, not in six months.",
             c.amount_claimed_cents,
             "ILLUSTRATIVE", f"{SUBMISSION_WINDOW_DAYS}-day submission window",
         )
@@ -245,7 +245,7 @@ def unclaimed_payable_addons(c: Claim, _l: Ledger) -> Iterator[Finding]:
             f"{name} was performed and not claimed",
             f"{code} is separately payable alongside {pkg.code} and does not appear on "
             f"the claim. {kes(worth)} the facility is entitled to and did not ask for.",
-            f"Add {code} to the claim lines. This is not upcoding -- the intervention is "
+            f"Add {code} to the claim lines. This is not upcoding, because the intervention is "
             "in the notes.",
             worth,
             "ILLUSTRATIVE", f"{code} separately payable with {pkg.code}",

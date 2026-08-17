@@ -1,4 +1,4 @@
-"""The rule pack — the only file that is payer-specific.
+"""The rule pack: the only file that is payer-specific.
 
 READ THIS BEFORE BELIEVING ANY NUMBER IN IT.
 
@@ -112,7 +112,7 @@ ADDONS: dict[str, tuple[str, int]] = {
 
 
 def kes(cents: int) -> str:
-    """KES 26,870,000.00 -- the way a Kenyan hospital finance officer writes it."""
+    """KES 26,870,000.00, the way a Kenyan hospital finance officer writes it."""
     sign = "-" if cents < 0 else ""
     c = abs(cents)
     return f"{sign}KES {c // 100:,}.{c % 100:02d}"

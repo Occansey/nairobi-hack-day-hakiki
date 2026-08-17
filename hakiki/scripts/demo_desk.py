@@ -182,18 +182,18 @@ def main() -> None:
     )
     lede = (
         "SHA owed county facilities KSh 26.87bn as of 31 March 2026, and rejects or "
-        "returns roughly one claim in five by value &mdash; often with no reason attached. "
+        "returns roughly one claim in five by value, often with no reason attached. "
         "Hakiki marks the claim while the patient is still in the room, and keeps the "
         "record that makes a silent rejection appealable."
     )
     body = sheets
     if letters:
-        body += '<h2 class="band">THE BLACK HOLE &mdash; refused, no reason given</h2>'
+        body += '<h2 class="band">THE BLACK HOLE: refused, no reason given</h2>'
         body += "".join(paper.letter(t, title="APPEAL PACKET / GENERATED FROM THE "
                                               "SUBMISSION RECORD") for t in letters)
 
     out = Path(__file__).resolve().parents[1] / "app" / "desk.html"
-    out.write_text(paper.page(body, title="Hakiki — the marked claim",
+    out.write_text(paper.page(body, title="Hakiki: the marked claim",
                               lede=lede, tally=tally, caveat=caveat))
     print(f"\nwrote {out}")
 

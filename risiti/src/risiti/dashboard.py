@@ -1,4 +1,4 @@
-"""The committee's desk — one self-contained page, no build step, no CDN.
+"""The committee's desk: one self-contained page, no build step, no CDN.
 
 Left: a feature phone that really dials the USSD endpoint (POST /ussd, the same
 route a live Africa's Talking short code would hit). Right: the book, every row
@@ -11,7 +11,7 @@ point of the page: nobody believes a tamper-evident claim they did not test.
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Risiti — the co-op desk</title>
+<title>Risiti: the co-op desk</title>
 <style>
 :root{
   --bg:#f6f4ef; --panel:#fffdf9; --ink:#1a1815; --dim:#6d675d; --line:#e0dad0;
@@ -90,7 +90,7 @@ footer{color:var(--dim);font-size:12.5px;padding:0 24px 30px;max-width:80ch}
 </style></head><body>
 
 <header>
-  <h1>Risiti <small>— the book, spread across the handsets of the people it is about</small></h1>
+  <h1>Risiti <small>the book, spread across the handsets of the people it is about</small></h1>
   <p class="sub">A collection centre in the Nairobi milkshed. Every delivery mints an SMS
   receipt to the farmer at the moment of weighing, so the month-end payout is the sum of
   receipts she already holds. Dial the phone. Then try to cheat it.</p>
@@ -102,7 +102,7 @@ footer{color:var(--dim);font-size:12.5px;padding:0 24px 30px;max-width:80ch}
   <div>
     <div class="card">
       <h2>Feature phone</h2>
-      <p class="note">Really posts to <code>/ussd</code> — the Africa's Talking contract.</p>
+      <p class="note">Really posts to <code>/ussd</code>, the Africa's Talking contract.</p>
       <select id="who"></select>
       <div class="phone">
         <div class="screen" id="screen">Pick a number, then press DIAL *384*7#</div>
@@ -133,7 +133,7 @@ footer{color:var(--dim);font-size:12.5px;padding:0 24px 30px;max-width:80ch}
   <div>
     <div class="row2" id="stats"></div>
     <div class="card">
-      <h2>The book — last 40 entries</h2>
+      <h2>The book, last 40 entries</h2>
       <p class="note">Receipt column is checked against what was sent to the handset,
       not against the book's own hash.</p>
       <table><thead><tr><th>#</th><th>Day</th><th>Farmer</th><th class="num">Qty</th>
@@ -178,12 +178,12 @@ async function load(){
     esc(e.day) + "</td><td>" + esc(e.name) + " <span class=tag>" + esc(e.farmer_id) +
     "</span></td><td class=num>" + esc(e.qty) + " " + esc(e.unit) + "</td><td class=num>" +
     esc(e.amount) + '</td><td><span class="tag ' + (e.ok ? "ok" : "bad") + '">' +
-    esc(e.code || "—") + (e.ok ? "" : " ALTERED") + "</span></td></tr>").join("");
+    esc(e.code || "none") + (e.ok ? "" : " ALTERED") + "</span></td></tr>").join("");
 
   const d = Object.entries(s.disputes);
   el("dispute").innerHTML = d.length ? d.map(([fid, v]) =>
     '<div class="dispute">' + esc(fid) + " holds KES " + esc(v.held) + ", book says KES " +
-    esc(v.book) + " — short KES " + esc(v.short) + "</div>").join("") : "";
+    esc(v.book) + ", short KES " + esc(v.short) + "</div>").join("") : "";
 
   if (!el("who").options.length){
     el("who").innerHTML = s.identities.map(i =>
@@ -201,7 +201,7 @@ async function ussd(t){
   const out = await r.text();
   const ended = out.startsWith("END");
   const shown = out.replace(/^(CON|END) /, "");
-  el("screen").textContent = shown + (ended ? "\n\n— call ended —" : "\n\n> ");
+  el("screen").textContent = shown + (ended ? "\n\n(call ended)" : "\n\n> ");
   el("screen").className = "screen" + (/MISMATCH|CHANGED|PROBLEM|not in the book/.test(shown)
                                         ? " err" : "");
   if (ended){ text = ""; } // next SEND starts a new session

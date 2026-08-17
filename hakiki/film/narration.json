@@ -1,0 +1,67 @@
+{
+ "1": [
+  ["a", "This is Hakiki."],
+  ["b", "Swahili. Kuhakiki. To scrutinise. To verify."]
+ ],
+ "2": [
+  ["a", "As of the thirty-first of March, twenty twenty-six, Kenya's Social Health Authority owed county health facilities twenty-six point eight seven billion shillings."],
+  ["b", "Three months earlier it was eight point two nine billion. It tripled in a quarter."]
+ ],
+ "3": [
+  ["b", "Roughly one claim in five, by value, is rejected, returned for correction, or left waiting on a document."],
+  ["a", "Some faith-based hospitals draw ninety per cent of their income from SHA. Facilities have gone five months without a shilling."]
+ ],
+ "4": [
+  ["a", "Two things go wrong, and they are not the same thing."],
+  ["b", "First, claims are submitted broken. A missing partograph. A package that facility level cannot bill. A blank practitioner number."],
+  ["a", "The hospital finds out weeks later, when the patient is long gone and the record can no longer be repaired."]
+ ],
+ "5": [
+  ["b", "Second, and worse. The refusals arrive with no reason attached."],
+  ["a", "Administrators describe it as an information black hole. No explanation. No dispute route."],
+  ["b", "You cannot appeal a decision that nobody ever explained."]
+ ],
+ "6": [
+  ["a", "So Hakiki runs the payer's rules before the claim is ever submitted, while the patient is still in the building."],
+  ["b", "That is the only moment when a missing pre-authorisation is still a correction rather than an appeal."]
+ ],
+ "7": [
+  ["a", "It does not render a dashboard."],
+  ["b", "A claims officer reads a form, field by field, and someone senior marks it in the margin. So Hakiki marks the form."],
+  ["a", "Every mark is pinned by number to the field it condemns."]
+ ],
+ "8": [
+  ["b", "Three pens, because three different things happen to a claim."],
+  ["a", "Red. The payer refuses it. The money never comes."],
+  ["b", "Amber. The payer sends it back. The money comes forty-five days late, if it comes."],
+  ["a", "Blue. You are owed more than you asked for. Nobody writes that one in red."]
+ ],
+ "9": [
+  ["a", "That blue pen is the half nobody builds."],
+  ["b", "An ultrasound performed, written in the notes, and never billed. Bed-days understated against the discharge date."],
+  ["a", "It is not upcoding. The work is in the file. A tool that only ever costs a clinician time gets switched off."]
+ ],
+ "10": [
+  ["b", "Then, at submission, Hakiki writes down exactly which conditions the claim satisfied, and the date it checked them."],
+  ["a", "Months later the bare refusal arrives. The facility is no longer arguing from memory."]
+ ],
+ "11": [
+  ["a", "It holds a record. These twelve conditions were verified on this date. No ground was returned."],
+  ["b", "Here is the reason code we are owed. Here is what was attached. Failing a stated ground, settle the claim."],
+  ["a", "That is a letter the hospital could not previously write."]
+ ],
+ "12": [
+  ["b", "Hakiki also grades itself, and publishes the number that makes it look worst."],
+  ["a", "Every warning it raises that the payer then pays in full is a false alarm, counted and reported."],
+  ["b", "A compliance tool that hides its own false-alarm rate is asking a hospital to take its word for the thing it is selling."]
+ ],
+ "13": [
+  ["a", "One more thing, said plainly. SHA publishes no machine-readable catalogue and no rejection codebook."],
+  ["b", "So every tariff and document list declares its own grounding. Reported. Mechanism. Or illustrative."],
+  ["a", "The engine is the contribution. Not the numbers."]
+ ],
+ "14": [
+  ["b", "Twelve rules. One swappable file. Python standard library and SQLite, so it runs on the one machine a sub-county hospital actually has."],
+  ["a", "Hakiki. The claim is marked before the payer sees it."]
+ ]
+}

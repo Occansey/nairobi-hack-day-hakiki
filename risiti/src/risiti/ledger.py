@@ -307,7 +307,7 @@ def day_total(con: sqlite3.Connection, coop_id: str, day: str) -> tuple[int, int
 
 
 def verify_receipt(con: sqlite3.Connection, code: str) -> dict:
-    """Check one receipt code — the thing a farmer can do from a feature phone.
+    """Check one receipt code: the thing a farmer can do from a feature phone.
 
     Three outcomes:
       ok        the book still says what the SMS says

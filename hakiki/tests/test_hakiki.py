@@ -279,7 +279,7 @@ class TestStore(unittest.TestCase):
         store.remit(self.con, "C-1", store.REJECTED, reason_code=None, paid_cents=0,
                     at="2026-11-01")
         text = store.appeal_packet(self.con, "C-1")
-        self.assertIn("no reason code was provided", text)
+        self.assertIn("No reason code was provided", text)
         self.assertIn("KES 1,500.00", text)
         self.assertIn("invoice", text)                     # what was actually attached
         self.assertIn("SHA-MEM-01", text)                  # a condition it satisfied

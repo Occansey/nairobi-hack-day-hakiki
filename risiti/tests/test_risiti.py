@@ -25,7 +25,8 @@ class Base(unittest.TestCase):
         self.con.execute("INSERT INTO coop VALUES ('c','Kiambu Ridge Dairy','milk','L',5000)")
         self.con.execute("INSERT INTO clerk VALUES (?, 'c', 'Peter Kamau')", (CLERK,))
         self.con.execute("INSERT INTO farmer VALUES ('F-0142','c','Jane Wanjiru',?)", (FARMER,))
-        self.con.execute("INSERT INTO farmer VALUES ('F-0143','c','Samuel Kariuki','+254712000143')")
+        self.con.execute("INSERT INTO farmer VALUES"
+                         " ('F-0143','c','Samuel Kariuki','+254712000143')")
         self.con.commit()
 
     def tearDown(self) -> None:

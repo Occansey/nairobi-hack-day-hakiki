@@ -78,8 +78,8 @@ def sheet(verdict: Verdict, *, index: int = 1) -> str:
                      'record that makes an unexplained rejection appealable.</p></div></li>')
 
     docs = ", ".join(sorted(d.replace("_", " ") for d in c.docs)) or "none attached"
-    did = ", ".join(sorted(c.interventions)) or "—"
-    billed = ", ".join(sorted(c.claimed_addons)) or "—"
+    did = ", ".join(sorted(c.interventions)) or "none"
+    billed = ", ".join(sorted(c.claimed_addons)) or "none"
     cap = (pkg.tariff_cents * (c.los_days if pkg.per_diem else 1)) if pkg else 0
 
     return f"""
@@ -100,14 +100,14 @@ def sheet(verdict: Verdict, *, index: int = 1) -> str:
         {fld("Member name", c.member_name, "member_name")}
         {fld("Member no.", c.member_id + ("  · ACTIVE" if c.contribution_active
                                           else "  · NOT ACTIVE"), "member_id")}
-        {fld("Benefit package", f"{c.package} — {pkg.name if pkg else 'unknown'}", "package")}
+        {fld("Benefit package", f"{c.package}: {pkg.name if pkg else 'unknown'}", "package")}
         {fld("Diagnosis (ICD-10)", c.icd10, "icd10")}
         {fld("Encounter date", c.visit_date, "visit_date")}
         {fld("Discharge date", c.discharge_date, "discharge_date")}
         {fld("Bed-days claimed", str(c.los_days) if pkg and pkg.per_diem else "n/a",
              "los_days")}
-        {fld("Pre-authorisation", c.preauth_ref or "— none —", "preauth_ref")}
-        {fld("Practitioner reg.", c.clinician_reg or "— blank —", "clinician_reg")}
+        {fld("Pre-authorisation", c.preauth_ref or "(none)", "preauth_ref")}
+        {fld("Practitioner reg.", c.clinician_reg or "(blank)", "clinician_reg")}
         {fld("Date submitted", f"{c.submitted_date}  ({c.days_to_submit}d after discharge)",
              "submitted_date")}
       </div>

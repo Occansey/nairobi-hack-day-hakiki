@@ -93,7 +93,7 @@ def main() -> None:
     report = ledger.audit(con)
     print(f"  Every hash recomputed. audit(): chain_intact={report['chain_intact']}"
           f"  breaks={len(report['breaks'])}")
-    assert report["chain_intact"], "a rehashed chain is internally consistent -- that is the point"
+    assert report["chain_intact"], "a rehashed chain is internally consistent, which is the point"
     print("  The book is now internally flawless. A hash chain held by the accused")
     print("  proves nothing: whoever can edit a row can re-link every row after it.")
     print(f"\n  But: receipts_failing={len(report['receipts_failing'])}")

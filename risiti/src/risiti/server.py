@@ -72,9 +72,9 @@ def state() -> dict:
 
     identities = []
     for r in con.execute("SELECT phone, name, coop_id FROM clerk ORDER BY phone"):
-        identities.append({"phone": r["phone"], "label": f"{r['name']} — clerk", "role": "clerk"})
+        identities.append({"phone": r["phone"], "label": f"{r['name']}, clerk", "role": "clerk"})
     for r in con.execute("SELECT phone, name, id FROM farmer ORDER BY id"):
-        identities.append({"phone": r["phone"], "label": f"{r['name']} — {r['id']}",
+        identities.append({"phone": r["phone"], "label": f"{r['name']}, {r['id']}",
                            "role": "farmer"})
 
     owed = {}

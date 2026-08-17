@@ -1,0 +1,5 @@
+app/*.db
+app/desk.html
+film/hakiki-film.html
+__pycache__/
+*.pyc
