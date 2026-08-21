@@ -203,3 +203,22 @@ Open it in any browser: space plays, arrows seek. Captions are
 [`film/narration.json`](film/narration.json) verbatim, written in the two-voice `a`/`b` format
 the Remotion pipeline in `../../04-agents-for-humans/film-video` consumes, so the same script
 drives both this page and an eventual narrated MP4.
+
+### The narrated MP4
+
+```bash
+GOOGLE_CLOUD_PROJECT=<project> ./.venv-film/bin/python film/gen_vo.py   # 37 clips -> src/vo.ts
+python3 film/export_scenes.py                                          # -> src/scenes.ts
+cd film-video && npx remotion render src/index.ts Hakiki out/hakiki.mp4 --codec=h264 \
+  --concurrency=1 --port=3333
+```
+
+4:27, 1920x1080, h264 with AAC stereo narration in two voices. The MP4 runs longer than the
+HTML film because scene lengths are derived from the real audio duration of each line, while
+the page uses hand-set timings. Clips are cached by content hash, so editing one line of
+`narration.json` re-synthesises that line only.
+
+Three things the page CSS does that a frame-by-frame renderer cannot honour, overridden in
+`Film.tsx`: opacity transitions, the bar-chart keyframe animation, and the flex centring on
+`body`. Remotion draws every frame from a cold start, so anything driven by elapsed wall time
+sits frozen at t=0 and never appears.

@@ -131,7 +131,7 @@ def scenes(d: dict, narr: dict) -> list[dict]:
           <p class="num">KSh 26.87<span>bn</span></p>
           <p class="lbl2">as of 31 March 2026</p>
           <div class="bars">
-            <div><i style="height:23%"></i><span>Dec 2025<br>8.29bn</span></div>
+            <div><i style="height:31%"></i><span>Dec 2025<br>8.29bn</span></div>
             <div><i style="height:100%" class="hot"></i><span>Mar 2026<br>26.87bn</span></div>
           </div>"""},
 
